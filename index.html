@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153b4b">
+  <title>Hermaneando</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">Seis recuerdos · una vuelta más al sol</p>
+      <h1>Un viaje entre recuerdos</h1>
+      <p class="hint">Elige una foto en la rueda para leer su mensaje.</p>
+    </header>
+
+    <section class="ride" aria-label="Rueda de recuerdos">
+      <div class="wheel" id="wheel">
+        <div class="rim rim-outer"></div><div class="rim rim-inner"></div>
+        <div class="spokes" id="spokes"></div>
+        <div class="hub"><span>hermaneando</span></div>
+        <div class="cabins" id="cabins" aria-label="Fotos"></div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button id="nextButton" class="next-button" type="button">Siguiente parada <span aria-hidden="true">↻</span></button>
+      <button id="musicButton" class="music-button" type="button" aria-pressed="false">♫ <span>Activar música</span></button>
+    </div>
+    <audio id="backgroundMusic" loop preload="none"></audio>
+    <p class="footnote">Cada cabina guarda una historia. Toca una foto para abrirla.</p>
+  </main>
+
+  <div class="modal" id="messageModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <article class="letter" id="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <button class="close-button" id="closeButton" type="button" aria-label="Cerrar mensaje">×</button>
+      <div class="letter-photo-wrap"><img id="modalPhoto" alt="Recuerdo seleccionado"></div>
+      <div class="letter-content">
+        <p class="letter-kicker">Parada <span id="stopNumber">1</span> de 6</p>
+        <h2 id="letterTitle">Un recuerdo</h2>
+        <p id="letterMessage"></p>
+      </div>
+    </article>
+  </div>
+  <script src="memories.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
